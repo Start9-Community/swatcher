@@ -30,16 +30,11 @@ upstream source, pinned as a git submodule at `swatcher/` and built with upstrea
    Pin a tag, not a branch tip — a submodule commit that no upstream ref reaches stops being
    fetchable, and CI's `submodules: recursive` checkout fails.
 
-2. Bump `version` in `startos/versions/current.ts` to `<upstream version>:0`. A change to the
-   packaging alone bumps only the revision after the colon.
-
-3. Review upstream's `swatcher/Dockerfile` across the bump, especially its builder and CA
+2. Review upstream's `swatcher/Dockerfile` across the bump, especially its builder and CA
    bundle versions. The package builds that file directly; do not add a second package-owned
    copy.
 
-4. Write `releaseNotes` for every locale in `startos/versions/current.ts`.
-
-5. Re-check the file models against upstream when the release touches `/data`.
+3. Re-check the file models against upstream when the release touches `/data`.
    `startos/fileModels/state.json.ts` and `notifications.json.ts` mirror structs the
    application owns; both are `z.looseObject`, so a new upstream field is tolerated, but a
    renamed or retyped one is not.
