@@ -279,7 +279,7 @@ export const notifications = sdk.Action.withInput(
     if (testChannels.length > 0) {
       const torSocks = await torSocksBridge(effects)
       const mounts = sdk.Mounts.of().mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: null,
         mountpoint: '/data',
         readonly: false,

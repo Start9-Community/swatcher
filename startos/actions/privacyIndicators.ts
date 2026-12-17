@@ -63,7 +63,7 @@ export const privacyIndicators = sdk.Action.withInput(
   },
   async ({ effects, input }) => {
     const mounts = sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: null,
       mountpoint: '/data',
       readonly: false,
