@@ -46,7 +46,7 @@ export const webPassword = sdk.Action.withInput(
       throw new Error(i18n('The passwords do not match.'))
     }
     const mounts = sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: null,
       mountpoint: '/data',
       readonly: false,

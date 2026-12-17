@@ -61,7 +61,7 @@ export const privacyMode = sdk.Action.withInput(
       throw new Error(i18n('Enter the Web Password to disable Privacy Mode.'))
     }
     const mounts = sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: null,
       mountpoint: '/data',
       readonly: false,
